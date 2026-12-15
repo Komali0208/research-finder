@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Participant finder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/finder.css">
+</head><body>
+
+<div id="login" class="login" hidden>
+  <form id="loginForm" class="loginBox">
+    <h1>Participant finder</h1>
+    <p class="mute">This page holds participant details, so it is private. Enter the password you set in Vercel.</p>
+    <label>Password<input type="password" id="pw" autocomplete="current-password" required autofocus></label>
+    <button class="btn dark" type="submit">Open</button>
+    <p class="err" id="loginErr" role="alert"></p>
+  </form>
+</div>
+
+<div id="app" hidden>
+<header class="band head"><div class="wrap">
+  <h1 id="title">Participant finder</h1>
+  <p class="mute" id="topic"></p>
+  <div class="kpis" id="kpis"></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="find" aria-selected="true">Find people</button>
+    <button role="tab" data-tab="tracker">Tracker</button>
+    <button role="tab" data-tab="referrals">Referrals</button>
+    <button role="tab" data-tab="mix">Sample mix</button>
+    <button role="tab" data-tab="settings">Settings</button>
+  </nav>
+</div></header>
+
+<main>
+<!-- FIND -->
+<section class="band" data-panel="find"><div class="wrap two">
+  <div>
+    <h2>1. Who are you looking for?</h2>
+    <h3>Job titles</h3>
+    <div class="chips" data-chips="titles"></div>
+    <form class="addChip" data-add="titles"><input placeholder="Add a job title" aria-label="Add a job title"><button class="btn">Add</button></form>
+
+    <h3>Industry or company words</h3>
+    <p class="small mute">Any of these. Leave all off to search every industry.</p>
+    <div class="chips" data-chips="keywords"></div>
+    <form class="addChip" data-add="keywords"><input placeholder="Add a word" aria-label="Add an industry word"><button class="btn">Add</button></form>
+
+    <h3>Topic words, for finding posts</h3>
+    <p class="small mute">Used in the LinkedIn posts search, to find people already talking about your topic.</p>
+    <div class="chips" data-chips="topics"></div>
+    <form class="addChip" data-add="topics"><input placeholder="Add a topic word" aria-label="Add a topic word"><button class="btn">Add</button></form>
+
+    <div class="row2">
+      <label>Country<select id="country"></select></label>
+      <label>Leave out these words<input id="exclude" placeholder="intern, student"></label>
+    </div>
+  </div>
+  <div>
+    <h2>2. Open a search</h2>
+    <p class="small mute">Each link opens LinkedIn or Google with your filters filled in. You browse and connect by hand as usual. Nothing here touches your account.</p>
+    <div id="searches"></div>
+  </div>
+</div></section>
+
+<section class="band" data-panel="find"><div class="wrap">
+  <h2>3. Log someone you found</h2>
+  <form id="quickAdd" class="form grid4">
+    <label>Name<input name="name" required></label>
+    <label>Profile link<input name="url" type="url" placeholder="https://www.linkedin.com/in/…"></label>
+    <label>Job title<input name="role" list="roleList"></label>
+    <label>Company<input name="company"></label>
+    <label>Industry<input name="industry" list="industryList"></label>
+    <label>Years in sales<input name="years" type="number" min="0" max="60"></label>
+    <label>Found through<select name="source"></select></label>
+    <label>Referred by<input name="referredBy" list="peopleList"></label>
+    <label class="span3">Notes<input name="notes"></label>
+    <div class="end"><button class="btn dark" type="submit">Add to tracker</button></div>
+  </form>
+  <p class="small mute" id="dupWarn" role="status"></p>
+</div></section>
+
+<!-- TRACKER -->
+<section class="band" data-panel="tracker" hidden><div class="wrap">
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search name, company, notes" aria-label="Search">
+    <select id="fStage" aria-label="Filter"></select>
+    <span class="grow"></span>
+    <button class="btn" id="newPerson">Add person</button>
+    <button class="btn" id="exportCsv">Export CSV</button>
+    <label class="btn file">Import CSV<input type="file" id="importCsv" accept=".csv,text/csv" hidden></label>
+  </div>
+  <div class="tableWrap"><table class="list">
+    <thead><tr><th>Person</th><th>Found through</th><th>Stage</th><th>Interview</th><th>Last step</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="small mute" id="count"></p>
+</div></section>
+
+<!-- REFERRALS -->
+<section class="band" data-panel="referrals" hidden><div class="wrap two">
+  <div>
+    <h2>Ask for referrals</h2>
+    <p class="small mute">People who replied or further. Tick once you have asked them to pass the study on.</p>
+    <ul class="plain" id="askList"></ul>
+  </div>
+  <div>
+    <h2>Who came through referrals</h2>
+    <div id="refList"></div>
+  </div>
+</div></section>
+
+<!-- MIX -->
+<section class="band" data-panel="mix" hidden><div class="wrap">
+  <div class="toolbar">
+    <h2 style="margin:0">Sample mix</h2><span class="grow"></span>
+    <div class="seg" role="radiogroup" aria-label="Who to count">
+      <button data-mix="sample" aria-pressed="true">Scheduled and interviewed</button>
+      <button data-mix="all" aria-pressed="false">Everyone found</button>
+    </div>
+  </div>
+  <div class="mixGrid" id="mix"></div>
+</div></section>
+
+<!-- SETTINGS -->
+<section class="band" data-panel="settings" hidden><div class="wrap two">
+  <form id="settingsForm" class="form">
+    <h2>Study</h2>
+    <label>Study title<input name="title" required></label>
+    <label>One line under the title<input name="topic"></label>
+    <label>Interview goal<input name="goal" type="number" min="1" max="1000"></label>
+    <label>Note shown on the public progress page<textarea name="note" rows="3" placeholder="Optional. For example: Fieldwork paused over the holidays."></textarea></label>
+    <div><button class="btn dark" type="submit">Save</button> <span class="small mute" id="setMsg" role="status"></span></div>
+  </form>
+  <div>
+    <h2>Public progress page</h2>
+    <p class="small mute">Share this with your supervisor. It shows totals only, never names, and updates by itself whenever you change anything here.</p>
+    <p><a id="pubLink" target="_blank" rel="noopener"></a></p>
+    <p><button class="btn" id="copyPub">Copy link</button></p>
+    <h2 style="margin-top:32px">Backup</h2>
+    <p class="small mute">Download everything as a file, or restore from one. Restoring adds to what is here; nothing is removed.</p>
+    <p><button class="btn" id="exportJson">Download backup</button>
+       <label class="btn file">Restore backup<input type="file" id="importJson" accept=".json,application/json" hidden></label></p>
+    <h2 style="margin-top:32px">This device</h2>
+    <p><button class="btn" id="signOut">Sign out</button></p>
+  </div>
+</div></section>
+</main>
+
+<dialog id="edit">
+  <form method="dialog" id="editForm" class="form grid2">
+    <h2 class="span2" id="editTitle">Person</h2>
+    <label>Name<input name="name" required></label>
+    <label>Profile link<input name="url" type="url"></label>
+    <label>Job title<input name="role" list="roleList"></label>
+    <label>Company<input name="company"></label>
+    <label>Industry<input name="industry" list="industryList"></label>
+    <label>Years in sales<input name="years" type="number" min="0" max="60"></label>
+    <label>Location<input name="location"></label>
+    <label>Found through<select name="source"></select></label>
+    <label>Referred by<input name="referredBy" list="peopleList"></label>
+    <label>Stage<select name="stage"></select></label>
+    <label>Status<select name="outcome"></select></label>
+    <label>Contacted on<input name="contactedOn" type="date"></label>
+    <label>Replied on<input name="repliedOn" type="date"></label>
+    <label>Interview date<input name="date" type="date"></label>
+    <label>Interview time<input name="time" type="time"></label>
+    <label>Interviewed on<input name="interviewedOn" type="date"></label>
+    <label class="check span2"><input name="askedReferral" type="checkbox"> Asked them for referrals</label>
+    <label class="span2">Notes<textarea name="notes" rows="3"></textarea></label>
+    <div class="span2 end">
+      <button class="btn danger" value="delete" id="delBtn" formnovalidate>Delete</button>
+      <span class="grow"></span>
+      <button class="btn" value="cancel" formnovalidate>Cancel</button>
+      <button class="btn dark" value="save">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<datalist id="roleList"></datalist>
+<datalist id="industryList"></datalist>
+<datalist id="peopleList"></datalist>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+</div>
+<script type="module" src="/finder.js"></script>
+</body></html>

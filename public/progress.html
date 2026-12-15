@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Research progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#5d5d58,#a6a6a0);--plane:light-dark(#d8d8d4,#2c2c2a);--plane2:light-dark(#efefec,#232322);--line:light-dark(#c4c4bf,#3d3d3a);--y:#ffe600}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--plane)}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
+h2{font-size:21px;margin:0 0 14px}.mute{color:var(--mute)}.small{font-size:14px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:28px;align-items:end;margin-top:22px}
+.big b{font-size:clamp(56px,9vw,96px);line-height:.95;display:block}
+.meter{height:18px;background:var(--bg);margin-top:12px}.meter span{display:block;height:100%;background:var(--y);border-right:2px solid #111;transition:width .4s}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.kpis div{background:var(--bg);padding:12px 14px}.kpis b{display:block;font-size:28px;line-height:1.1}.kpis span{font-size:13px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px}
+@media(max-width:800px){.grid,.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bar{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2.5em;gap:10px;align-items:center;margin:6px 0}
+.bar i{display:block;height:16px;background:var(--plane2)}.bar i span{display:block;height:100%;background:var(--ink)}
+.bar b{text-align:right}
+.week{display:flex;gap:6px;align-items:flex-end;height:140px;border-bottom:1px solid var(--ink)}
+.week div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.week span{display:block;width:100%;background:var(--ink)}.week b{font-size:13px}
+.wl{display:flex;gap:6px}.wl span{flex:1;text-align:center;font-size:12px;color:var(--mute)}
+ul.up{list-style:none;padding:0;margin:0}ul.up li{display:flex;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);padding:10px 0}
+ul.up b{white-space:nowrap;min-width:11em}
+.note{background:var(--plane2);padding:12px 14px;margin-top:14px}
+section+section{border-top:1px solid var(--line)}
+</style></head><body>
+<header class="band"><div class="wrap">
+<h1 id="t">Loading…</h1>
+<p class="mute" id="sub"></p>
+<div class="hero">
+<div class="big"><span class="small">Interviews done</span><b id="done"></b><div class="meter"><span id="meter"></span></div><span class="small mute" id="goalT"></span></div>
+<div class="kpis" id="kpis"></div>
+</div>
+<p class="note" id="note" hidden></p>
+</div></header>
+<main>
+<section class="band"><div class="wrap grid">
+<div><h2>Recruitment pipeline</h2><div id="pipe"></div><p class="small mute">Each stage counts everyone who reached it or went further.</p></div>
+<div><h2>Upcoming interviews</h2><ul class="up" id="up"></ul></div>
+</div></section>
+<section class="band"><div class="wrap grid">
+<div><h2>Interviews per week</h2><div class="week" id="wk"></div><div class="wl" id="wkl"></div></div>
+<div><h2>Where participants came from</h2><div id="src"></div></div>
+</div></section>
+<section class="band"><div class="wrap">
+<h2>Sample mix</h2><p class="mute">People scheduled or interviewed, so far.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))" id="mix"></div>
+<p class="small mute" style="margin-top:24px">Participants are confidential. This page shows totals only.</p>
+</div></section>
+</main>
+<script type="module" src="/progress.js"></script>
+</body></html>
