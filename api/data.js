@@ -5,7 +5,7 @@ import { emptyDoc, merge } from "../public/shared.js";
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
-  if (!process.env.APP_PASSWORD) {
+  if (!String(process.env.APP_PASSWORD || "").trim()) {
     return res.status(500).json({ error: "APP_PASSWORD is not set. Add it in Vercel: Settings -> Environment Variables, then redeploy." });
   }
   if (!authorized(req)) return res.status(401).json({ error: "Wrong password" });

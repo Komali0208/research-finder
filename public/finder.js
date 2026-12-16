@@ -139,7 +139,7 @@ function signOut(msg = "") {
 
 $("#loginForm").addEventListener("submit", async (e) => {
   e.preventDefault();
-  pw = $("#pw").value;
+  pw = $("#pw").value.trim();
   $("#loginErr").textContent = "Checking…";
   try {
     const res = await api("GET");
