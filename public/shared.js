@@ -105,11 +105,20 @@ export function summarize(doc, now = new Date()) {
   const reached = (i) => P.filter((p) => Number(p.stage) >= i).length;
   const today = dateStr(now);
   const active = (p) => !p.outcome;
+  const who = (p) => [String(p.role || "").trim(), String(p.industry || "").trim()].filter(Boolean).join(", ") || "Participant";
 
   const upcoming = P.filter((p) => Number(p.stage) === 3 && active(p) && p.date && p.date >= today)
     .sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")))
     .slice(0, 10)
-    .map((p) => ({ d: p.date, t: p.time || "", who: [String(p.role || "").trim(), String(p.industry || "").trim()].filter(Boolean).join(", ") || "Participant" }));
+    .map((p) => ({ d: p.date, t: p.time || "", who: who(p) }));
+
+  // Interviews already done, newest first. Date and role only, never names.
+  const past = P.filter((p) => Number(p.stage) >= 4)
+    .map((p) => {
+      const d = p.interviewedOn || p.date || "";
+      return { d, t: d && d === p.date ? p.time || "" : "", who: who(p) };
+    })
+    .sort((a, b) => (b.d + b.t).localeCompare(a.d + a.t));
 
   const start = monday(now);
   start.setDate(start.getDate() - 7 * 7);
@@ -142,6 +151,8 @@ export function summarize(doc, now = new Date()) {
     referrals: P.filter((p) => p.source === "Referral").length,
     pipe: STAGES.map((s, i) => [s, reached(i)]),
     upcoming,
+    past: past.slice(0, 30),
+    pastMore: Math.max(0, past.length - 30),
     weeks: weeks.map(([k, v]) => [k, v]),
     sources: countBy(P, (p) => p.source),
     mix: breakdowns(sample),

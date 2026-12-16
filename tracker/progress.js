@@ -28,6 +28,11 @@ function show(D) {
   $("#up").innerHTML = D.upcoming.length
     ? D.upcoming.map((u) => `<li><b>${esc(fmtD(u.d))}${u.t ? ", " + esc(fmtT(u.t)) : ""}</b><span>${esc(u.who)}</span></li>`).join("")
     : `<li class="mute">None booked right now.</li>`;
+  const past = D.past || [];
+  $("#past").innerHTML = past.length
+    ? past.map((u, i) => `<li><b>${u.d ? esc(fmtD(u.d)) + (u.t ? ", " + esc(fmtT(u.t)) : "") : "Date not recorded"}</b><span>${esc(u.who)}</span><span class="mute" style="margin-left:auto">#${D.done - i}</span></li>`).join("") +
+      (D.pastMore ? `<li class="mute">and ${D.pastMore} earlier</li>` : "")
+    : `<li class="mute">None yet.</li>`;
   const wm = Math.max(1, ...D.weeks.map((w) => N(w[1])));
   $("#wk").innerHTML = D.weeks.map(([, v]) => `<div><b>${N(v) || ""}</b><span style="height:${(N(v) / wm) * 85}%"></span></div>`).join("");
   $("#wkl").innerHTML = D.weeks.map(([k]) => `<span>${esc(k)}</span>`).join("");
