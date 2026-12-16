@@ -27,6 +27,14 @@ Open your Vercel URL, sign in with the password, and go to **Settings** to set t
 
 After this, every `git push` to `main` deploys automatically. Vercel's free Hobby plan does not charge per deploy.
 
+## Separate tracker site (the link for your supervisor)
+
+The `tracker/` folder is a second site that shows totals only and updates itself from the finder.
+
+1. In `tracker/index.html`, set `<meta name="finder-url" content="...">` to your finder's address (e.g. `https://research-finder.vercel.app`), then commit and push.
+2. In Vercel: *Add New → Project* → the same repo → set **Root Directory** to `tracker` → *Deploy*.
+3. Share that second site's URL.
+
 ## Moving your existing people over
 
 Export your Google Sheet as CSV (*File → Download → CSV*), then in the finder: **Tracker → Import CSV**.

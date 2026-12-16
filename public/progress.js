@@ -1,3 +1,5 @@
+// On the separate tracker site, <meta name="finder-url"> says where the finder lives.
+const API = (document.querySelector('meta[name="finder-url"]')?.content || "").replace(/\/$/, "") + "/api/progress";
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const N = (v) => Number(v) || 0;
@@ -35,7 +37,7 @@ function show(D) {
 
 async function pull() {
   try {
-    const r = await fetch("/api/progress", { cache: "no-store" });
+    const r = await fetch(API, { cache: "no-store" });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || r.statusText);
     cur = d;
